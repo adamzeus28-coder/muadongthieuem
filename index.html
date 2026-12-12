@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4EFE2">
+    <title>Kim99 — Baccarat Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFD52E' stroke='%230B0B0B' stroke-width='8'/%3E%3Ctext x='50' y='72' font-family='Arial Black,Arial' font-size='58' font-weight='900' text-anchor='middle' fill='%230B0B0B'%3EK%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo-frame">
+                <img src="logo.jpg" alt="Kim99" class="header-logo">
+            </div>
+            <div class="header-text">
+                <div class="header-brand">KIM99</div>
+                <div class="header-sub">Baccarat Pro</div>
+            </div>
+        </header>
+
+        <!-- LIVE STRIP -->
+        <div class="topbar">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="topbar-label">LIVE</span>
+            <span class="topbar-sep">/</span>
+            <span class="topbar-table" id="tableName">BÀN —</span>
+            <button class="pip-btn" id="pipBtn" type="button" title="Cửa sổ nổi dự đoán" aria-label="Cửa sổ nổi dự đoán">
+                <i class="fa-solid fa-clone" aria-hidden="true"></i> PiP
+            </button>
+        </div>
+
+        <!-- CHỌN BÀN -->
+        <div class="field">
+            <label class="field-label" for="tableSelect">Chọn bàn</label>
+            <select class="select-box" id="tableSelect" onchange="changeTable()">
+                <option value="">Đang tải dữ liệu...</option>
+            </select>
+        </div>
+
+        <!-- DỰ ĐOÁN -->
+        <section class="pred-box">
+            <div class="pred-title" id="predTitle">Dự đoán phiên tới</div>
+            <div class="pred-result wait" id="predResult">CHỜ TẢI...</div>
+            <div class="conf-wrap"><span class="conf-text" id="confText"></span></div>
+        </section>
+
+        <!-- CẦU -->
+        <section class="road-block">
+            <div class="block-label"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> 30 phiên gần nhất</div>
+            <div class="road-container" id="roadContainer"></div>
+        </section>
+
+        <!-- LỊCH SỬ DỰ ĐOÁN -->
+        <section class="history-section">
+            <div class="history-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Lịch sử dự đoán</div>
+
+            <div class="history-header">
+                <span>Phiên</span>
+                <span>Dự đoán</span>
+                <span>Kết quả</span>
+                <span>Trạng thái</span>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <div class="history-empty">Chưa có dự đoán nào.</div>
+            </div>
+        </section>
+
+        <footer class="foot">CẦU CHỈ ĐỂ THAM KHẢO · TỰ CHỊU TRÁCH NHIỆM</footer>
+    </main>
+
+    <dialog id="announcement" aria-labelledby="announcement-title">
+        <button id="announcement-close" type="button" aria-label="Đóng thông báo" class="dlg-close">×</button>
+        <div class="dlg-tape">THÔNG BÁO</div>
+        <h2 id="announcement-title">Mua tool?</h2>
+        <p>Anh em mua tool nhắn tele <a href="https://t.me/kimtx99" target="_blank" rel="noopener noreferrer">@kimtx99</a> — tool gì cũng có.</p>
+        <button id="announcement-snooze" type="button" class="dlg-btn">Không hiện trong 1 giờ</button>
+    </dialog>
+
+    <script src="app.js?v=4"></script>
+</body>
+</html>
